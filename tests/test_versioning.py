@@ -31,6 +31,7 @@ def db_session():
     session = Session()
     yield session
     session.close()
+    engine.dispose()
     os.unlink(path)
 
 
